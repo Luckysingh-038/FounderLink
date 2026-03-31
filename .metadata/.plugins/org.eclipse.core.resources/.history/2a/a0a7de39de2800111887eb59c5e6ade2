@@ -1,0 +1,29 @@
+
+
+
+spring.application.name=payment-service
+spring.config.import=optional:configserver:http://localhost:8888
+
+server.port=8087
+spring.datasource.url=jdbc:postgresql://localhost:5432/payment_db
+
+logging.level.com.founderlink=DEBUG
+logging.file.name=logs/payment-service.log
+logging.pattern.file=%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n
+logging.pattern.console=%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n
+
+
+
+# Cache
+spring.cache.type=caffeine
+spring.cache.caffeine.spec=maximumSize=500,expireAfterWrite=10m
+
+# Circuit Breaker
+resilience4j.circuitbreaker.instances.investmentService.registerHealthIndicator=true
+resilience4j.circuitbreaker.instances.investmentService.slidingWindowSize=10
+resilience4j.circuitbreaker.instances.investmentService.minimumNumberOfCalls=5
+resilience4j.circuitbreaker.instances.investmentService.waitDurationInOpenState=5s
+resilience4j.circuitbreaker.instances.investmentService.failureRateThreshold=50
+
+# Actuator
+management.health.circuitbreakers.enabled=true

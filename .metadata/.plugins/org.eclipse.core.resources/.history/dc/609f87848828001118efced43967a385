@@ -1,0 +1,5 @@
+package com.founderlink.startup.config;
+
+public class CacheConfig {
+
+}

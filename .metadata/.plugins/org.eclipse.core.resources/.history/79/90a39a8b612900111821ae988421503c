@@ -1,0 +1,5 @@
+package com.founderlink.team.client;
+
+public class UserResponse {
+
+}

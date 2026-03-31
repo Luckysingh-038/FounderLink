@@ -1,0 +1,71 @@
+package com.founderlink.notification.listener;
+
+import com.founderlink.notification.config.RabbitMQConfig;
+import com.founderlink.notification.entity.Notification;
+import com.founderlink.notification.repository.NotificationRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.amqp.rabbit.annotation.RabbitListener;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+import java.util.Map;
+
+@Component
+public class NotificationListener {
+
+    // Logger
+    private static final Logger logger =
+        LoggerFactory.getLogger(NotificationListener.class);
+
+    @Autowired
+    private NotificationRepository notificationRepository;
+
+    // Listen to Startup Created events
+    @RabbitListener(queues = RabbitMQConfig.STARTUP_QUEUE)
+    public void handleStartupCreated(Map<String, Object> eventData) {
+        logger.info("Received STARTUP_CREATED event");
+        saveNotification(eventData, "STARTUP_CREATED");
+    }
+
+    // Listen to Investment Created events
+    @RabbitListener(queues = RabbitMQConfig.INVESTMENT_QUEUE)
+    public void handleInvestmentCreated(Map<String, Object> eventData) {
+        logger.info("Received INVESTMENT_CREATED event");
+        saveNotification(eventData, "INVESTMENT_CREATED");
+    }
+
+    // Listen to Team Invite events
+    @RabbitListener(queues = RabbitMQConfig.TEAM_QUEUE)
+    public void handleTeamInvite(Map<String, Object> eventData) {
+        logger.info("Received TEAM_INVITE_SENT event");
+        saveNotification(eventData, "TEAM_INVITE_SENT");
+    }
+
+    // Listen to Payment Success events
+    @RabbitListener(queues = RabbitMQConfig.PAYMENT_QUEUE)
+    public void handlePaymentSuccess(Map<String, Object> eventData) {
+        logger.info("Received PAYMENT_SUCCESS event");
+        saveNotification(eventData, "PAYMENT_SUCCESS");
+    }
+
+    // Save notification to database
+    private void saveNotification(Map<String, Object> eventData,
+                                   String eventType) {
+        try {
+            Notification notification = new Notification();
+            notification.setEventType(eventType);
+            notification.setMessage(
+                eventData.getOrDefault("message", "New notification")
+                .toString());
+            Object userId = eventData.get("userId");
+            if (userId != null) {
+                notification.setUserId(Long.valueOf(userId.toString()));
+            }
+            notificationRepository.save(notification);
+            logger.info("Notification saved for event: {}", eventType);
+        } catch (Exception e) {
+            logger.error("Error saving notification: {}", e.getMessage());
+        }
+    }
+}

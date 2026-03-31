@@ -1,0 +1,5 @@
+package com.founderlink.messaging.aspect;
+
+public class LoggingAspect {
+
+}

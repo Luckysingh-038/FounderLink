@@ -1,0 +1,49 @@
+
+
+spring.application.name=investment-service
+#spring.config.import=optional:configserver:http://localhost:8888
+spring.config.import=optional:configserver:http://config-server:8888
+
+server.port=8084
+#spring.datasource.url=jdbc:postgresql://localhost:5432/investment_db
+spring.datasource.url=jdbc:postgresql://postgres:5432/investment_db
+
+logging.level.com.founderlink=DEBUG
+logging.file.name=logs/investment-service.log
+logging.pattern.file=%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n
+logging.pattern.console=%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n
+
+
+
+# Ignore these exceptions from circuit breaker
+# Circuit Breaker Config
+resilience4j.circuitbreaker.instances.investmentService.sliding-window-size=5
+resilience4j.circuitbreaker.instances.investmentService.failure-rate-threshold=50
+resilience4j.circuitbreaker.instances.investmentService.wait-duration-in-open-state=10s
+resilience4j.circuitbreaker.instances.investmentService.permitted-number-of-calls-in-half-open-state=3
+resilience4j.circuitbreaker.instances.investmentService.automatic-transition-from-open-to-half-open-enabled=true
+
+# Ignore these exceptions from circuit breaker
+resilience4j.circuitbreaker.instances.investmentService.ignore-exceptions=com.founderlink.investment.exception.InvalidInputException,com.founderlink.investment.exception.ResourceNotFoundException
+springdoc.api-docs.path=/investments/v3/api-docs
+# Redis Cache
+spring.cache.type=redis
+#spring.data.redis.host=localhost
+spring.data.redis.host=redis
+
+spring.data.redis.port=6380
+spring.cache.redis.time-to-live=600000
+# Circuit Breaker
+resilience4j.circuitbreaker.instances.investmentService.registerHealthIndicator=true
+resilience4j.circuitbreaker.instances.investmentService.slidingWindowSize=10
+resilience4j.circuitbreaker.instances.investmentService.minimumNumberOfCalls=5
+resilience4j.circuitbreaker.instances.investmentService.waitDurationInOpenState=5s
+resilience4j.circuitbreaker.instances.investmentService.failureRateThreshold=50
+
+
+# Feign Client Config
+feign.client.config.default.connectTimeout=5000
+feign.client.config.default.readTimeout=5000
+feign.client.config.default.loggerLevel=full
+# Actuator
+management.health.circuitbreakers.enabled=true

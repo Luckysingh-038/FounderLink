@@ -1,0 +1,5 @@
+package com.founderlink.notification.aspect;
+
+public class LoggingAspect {
+
+}

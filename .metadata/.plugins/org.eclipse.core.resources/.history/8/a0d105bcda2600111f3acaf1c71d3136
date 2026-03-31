@@ -1,0 +1,5 @@
+package com.founderlink.payment.event;
+
+public class EventPublisher {
+
+}

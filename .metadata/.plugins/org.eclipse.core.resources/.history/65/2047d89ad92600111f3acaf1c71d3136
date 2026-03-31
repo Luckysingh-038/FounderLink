@@ -1,0 +1,5 @@
+package com.founderlink.investment.event;
+
+public class EventPublisher {
+
+}

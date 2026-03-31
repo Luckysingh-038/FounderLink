@@ -1,0 +1,82 @@
+#server.port=8081
+#spring.application.name=auth-service
+#
+## PostgreSQL Database
+#spring.datasource.url=jdbc:postgresql://localhost:5432/auth_db
+#spring.datasource.username=postgres
+#spring.datasource.password=root
+#
+## JPA
+#spring.jpa.hibernate.ddl-auto=update
+#spring.jpa.show-sql=true
+#spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+#
+## JWT
+#jwt.secret=founderLinkSuperSecretKey1234567890ABCDEF
+#jwt.expiration=86400000
+#
+## Eureka
+#eureka.client.service-url.defaultZone=http://localhost:8761/eureka/
+#eureka.instance.prefer-ip-address=true
+#
+## Logging
+#logging.level.com.founderlink=DEBUG
+#logging.file.name=logs/auth-service.log
+#logging.pattern.file=%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n
+#logging.pattern.console=%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n
+#
+#
+#
+#
+#server.port=8081
+#spring.application.name=auth-service
+#
+## PostgreSQL Database
+#spring.datasource.url=jdbc:postgresql://localhost:5432/auth_db
+#spring.datasource.username=postgres
+#spring.datasource.password=root
+#
+## JPA
+#spring.jpa.hibernate.ddl-auto=update
+#spring.jpa.show-sql=true
+#spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+#
+## JWT
+#jwt.secret=founderLinkSuperSecretKey1234567890ABCDEF
+#jwt.expiration=86400000
+#
+## Eureka
+#eureka.client.service-url.defaultZone=http://localhost:8761/eureka/
+#eureka.client.register-with-eureka=true
+#eureka.client.fetch-registry=true
+#eureka.instance.prefer-ip-address=true
+#eureka.instance.ip-address=127.0.0.1
+#eureka.instance.hostname=localhost
+#eureka.instance.lease-renewal-interval-in-seconds=10
+#eureka.instance.lease-expiration-duration-in-seconds=30
+#
+## Logging
+#logging.level.com.founderlink=DEBUG
+#logging.file.name=logs/auth-service.log
+#logging.pattern.file=%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n
+#logging.pattern.console=%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n
+
+
+
+spring.application.name=auth-service
+spring.config.import=optional:configserver:http://localhost:8888
+#spring.config.import=optional:configserver:http://config-server:8888
+
+server.port=8081
+spring.datasource.url=jdbc:postgresql://localhost:5432/auth_db
+#spring.datasource.url=jdbc:postgresql://postgres:5432/auth_db
+springdoc.api-docs.path=/auth/v3/api-docs
+
+jwt.secret=founderLinkSuperSecretKey1234567890ABCDEF
+jwt.expiration=86400000
+
+
+logging.level.com.founderlink=DEBUG
+logging.file.name=logs/auth-service.log
+logging.pattern.file=%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n
+logging.pattern.console=%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n

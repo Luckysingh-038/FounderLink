@@ -1,0 +1,13 @@
+
+
+
+spring.application.name=startup-service
+spring.config.import=optional:configserver:http://localhost:8888
+
+server.port=8083
+spring.datasource.url=jdbc:postgresql://localhost:5432/startup_db
+
+logging.level.com.founderlink=DEBUG
+logging.file.name=logs/startup-service.log
+logging.pattern.file=%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n
+logging.pattern.console=%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n

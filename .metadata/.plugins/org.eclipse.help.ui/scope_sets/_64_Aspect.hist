@@ -1,0 +1,4 @@
+#Tue Mar 24 11:41:59 IST 2026
+__DEFAULT__=false
+expression=@Aspect
+org.eclipse.help.ui.localSearch.master=true
